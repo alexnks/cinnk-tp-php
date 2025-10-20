@@ -42,10 +42,9 @@ include 'header.php';
             <?php
             //appliquer un saut de ligne automatique
             //empecher l'execution de code via htmlspecialchars
-            echo nl2br(
-                htmlspecialchars(
-                    $article['contenu'], 0, 150
-                ));
+           
+            echo nl2br(htmlspecialchars(substr($article['contenu'], 0, 150), ENT_QUOTES, 'UTF-8'));
+
             ?>
         </div>
     </article>

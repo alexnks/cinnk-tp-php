@@ -1,35 +1,34 @@
 <?php
 session_start();
 
-// ✅ Empêche l’erreur "Undefined array key"
+
 if (!empty($_SESSION['est_connecte']) && $_SESSION['est_connecte'] === true) {
     header("Location: blog.php");
     exit;
 }
 
-// 🧾 Traitement du formulaire
+$erreur = ''; 
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($_POST['pseudo']) && !empty($_POST['password'])) {
         require 'connexion_db.php';
 
-        $requete = $pdo->prepare("SELECT * FROM auteurs WHERE pseudo = ?");
+        
+        $requete = $pdo->prepare("SELECT * FROM auteurs WHERE pseudo = ? ");
         $requete->execute([$_POST['pseudo']]);
         $auteur = $requete->fetch(PDO::FETCH_ASSOC);
 
         if ($auteur) {
-            // Vérifie le mot de passe haché
+          
             if (password_verify($_POST['password'], $auteur['password'])) {
                 $_SESSION['pseudo'] = $auteur['pseudo'];
                 $_SESSION['est_connecte'] = true;
-
                 header("Location: blog.php");
                 exit;
             } else {
-                // si password incorrect
                 $erreur = "Mot de passe incorrect";
             }
         } else {
-            // si pseudo incorrect
             $erreur = "Identifiant incorrect";
         }
     } else {
@@ -48,9 +47,13 @@ include 'header.php';
     </p>
 <?php endif; ?>
 
-<form style="display: flex; flex-direction: column; gap: 10px" method="post">
-    <input type="text" name="pseudo" placeholder="Votre pseudo" required>
-    <input type="password" name="password" placeholder="Votre mot de passe" required>
+<form style="display: flex; flex-direction: column; gap: 10px; max-width: 300px;" method="post">
+    <label for="pseudo">Pseudo :</label>
+    <input type="text" id="pseudo" name="pseudo" required>
+
+    <label for="password">Mot de passe :</label>
+    <input type="password" id="password" name="password" required>
+
     <button type="submit">Se connecter</button>
 </form>
 

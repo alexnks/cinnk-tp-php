@@ -21,9 +21,7 @@ include 'header.php';
 <h1>
     Mon blog
 </h1>
-<a href="ajout_article.php">
-    Ajouter un nouvel article
-</a>
+
 <hr>
 <!--Boucler sur tous les articles en mode tableau assiociatif ['clé' => 'valeur']-->
 <?php while ($article = $requete->fetch(PDO::FETCH_ASSOC)): ?>
@@ -50,18 +48,19 @@ include 'header.php';
                     )) . "...";
             ?>
         </div>
-        <div style="display: flex;gap:10px">
-            <a href="modifier_article.php?id=<?php echo $article['id']; ?>">
-                Modifier l'article
-            </a>
-            <form action="supprimer_article.php" method="post">
-                <input type="hidden" name="id" value="<?php echo $article['id'] ?>">
-                <button type="submit" style="font-weight: bold;color: red">
-                    Supprimer l'article
+        <div class="article-actions">
+          <a href="modifier_article.php?id=<?= $article['id'] ?>" class="btn btn-primary">
+              ✏️ Modifier
+          </a>
+           <form action="supprimer_article.php" method="post" onsubmit="return confirm('Supprimer cet article ?');">
+             <input type="hidden" name="id" value="<?= $article['id'] ?>">
+                <button type="submit" class="btn btn-danger">
+                    🗑️ Supprimer
                 </button>
             </form>
+    </div>
 
-        </div>
+
     </article>
     <hr>
 <?php endwhile; ?>

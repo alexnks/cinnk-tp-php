@@ -1,0 +1,263 @@
+
+
+/* ---------- RESET & BASE ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #f3f4f6; 
+  color: #111827;
+  line-height: 1.6;
+  padding: 0 20px;
+}
+
+/* ---------- NAVIGATION ---------- */
+nav {
+  background-color: #111827;
+  color: white;
+  padding: 15px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #60a5fa; 
+}
+
+/* ---------- TITRES ---------- */
+h1, h2, h3 {
+  color: #1f2937;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 2em;
+}
+
+h2 {
+  font-size: 1.4em;
+}
+
+/* ---------- FORMULAIRES ---------- */
+form {
+  background: transparent;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: none;         
+  max-width: 500px;
+  margin: 20px 0;
+}
+
+form label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+form input,
+form textarea,
+form button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+form button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+form button:hover {
+  background-color: #1d4ed8;
+}
+
+/* ---------- TABLEAUX ADMIN ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: transparent; 
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: none;        
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  background: transparent; 
+}
+
+th {
+  background-color: #f9fafb;
+  font-weight: bold;
+}
+
+tr:hover {
+  background-color: #f3f4f6;
+}
+
+/* ---------- MESSAGES ADMIN ---------- */
+tr.unread {
+  font-weight: bold;
+  background-color: #fef3c7; 
+}
+
+/* ---------- ALERTES ---------- */
+.alert {
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.alert-info {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+}
+/* ---------- BOUTONS GLOBAUX ---------- */
+
+.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent; 
+  border: none;
+  outline: none;
+  display: inline-block;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 0.95em;
+}
+
+
+/* Bouton principal  */
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #1e40af;
+}
+
+/* Bouton de suppression (rouge) */
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+/* Bouton neutre (gris clair) */
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: #111827;
+}
+
+.btn-secondary:hover {
+  background-color: #d1d5db;
+}
+/* ---------- ACTIONS ARTICLE ---------- */
+.article-actions {
+  display: flex;
+  align-items: center;      
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.article-actions a.btn,
+.article-actions form {
+  display: inline-flex;     
+  align-items: center;      
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.article-actions form {
+  width: auto;
+}
+
+.article-actions .btn {
+  display: inline-flex;     
+  align-items: center;
+  justify-content: center;
+  height: 38px;             
+  min-width: 110px;         
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95em;
+  font-weight: 600;
+  line-height: 1;           
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  vertical-align: middle;   
+}
+
+.article-actions a.btn {
+  color: white;
+  text-decoration: none;
+}
+
+.article-actions button.btn {
+  position: relative;
+  top: 7px; 
+  background-color: #dc2626;
+  color: white;
+}
+
+
+/* ---------- FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+  color: #6b7280;
+}
